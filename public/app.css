@@ -1,0 +1,396 @@
+Help me with the layout blade with this inspo
+
+/* ===== App UI Upgrade (auth-like vibe) ===== */
+
+/* Background glow blobs like auth.css */
+.bg-glow{
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: .20;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-a{
+  width: 420px; height: 420px;
+  top: -140px; left: -140px;
+  background: #ffffff;
+}
+.glow-b{
+  width: 520px; height: 520px;
+  bottom: -200px; right: -200px;
+  background: #000000;
+  opacity: .12;
+}
+
+/* Make sure content sits above the glow */
+.wrap{ position: relative; z-index: 1; }
+
+/* Nicer page rhythm */
+.grid-layout{
+  margin-top: 18px;
+}
+
+/* Better cards: subtle gradient edge + smoother hover */
+.card{
+  position: relative;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  padding:1px;
+  background: linear-gradient(135deg, rgba(32,60,46,.18), rgba(51,100,73,.10));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+}
+.card:hover{
+  transform: translateY(-2px);
+}
+
+/* Make primary buttons feel “premium” */
+/* PRIMARY = GREEN */
+.btn-dark{
+  background: linear-gradient(135deg, var(--g0), var(--g50));
+  color:#fff;
+  box-shadow:0 6px 14px rgba(32,60,46,.25);
+}
+
+.btn-dark:hover{
+  transform: translateY(-1px);
+  box-shadow:0 10px 22px rgba(32,60,46,.35);
+}
+
+/* Improve ghost button readability on light backgrounds */
+.btn-ghost{
+  border: 1px solid rgba(255,255,255,.28);
+}
+
+/* Make tasks a bit more “card-like” */
+.task{
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+}
+
+:root{
+  --g0:#203C2E;
+  --g50:#336449;
+  --g100:#336449;
+  --bg:#f1f5f9;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --card:#ffffff;
+}
+
+*{ 
+  box-sizing:border-box; 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  padding:40px 40px; /* Added padding to body for consistent spacing */
+}
+
+.wrap{
+  max-width:1200px;
+  margin:0 auto; /* Changed from 40px auto to 0 auto since body has padding */
+}
+
+.topbar{
+  background: linear-gradient(135deg, var(--g0) 0%, var(--g50) 50%, var(--g100) 100%);
+  color:#fff;
+  border-radius:22px;
+  padding:22px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.badge{
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+}
+
+.badge::before{
+  content:'✓';
+  font-weight:bold;
+}
+
+.brand h1{
+  margin:0;
+  font-size:22px;
+  line-height:1.1;
+  font-weight:800;
+  letter-spacing:-0.03em;
+}
+
+.brand p{
+  margin:5px 0 0;
+  font-size:14px;
+  opacity:.88;
+  font-weight:500;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.btn{
+  border:none;
+  border-radius:14px;
+  padding:12px 20px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+  transition: all 0.2s ease;
+}
+
+/* SECONDARY = YELLOW */
+.btn-yellow{
+  background:#facc15;
+  color:#1f2937;
+  font-weight:800;
+}
+
+.btn-yellow:hover{
+  background:#fbbf24;
+}
+
+
+.btn-dark:active{
+  transform: translateY(0);
+}
+
+.btn-ghost{
+  background: rgba(255,255,255,.18);
+  color:#fff;
+  backdrop-filter: blur(4px);
+}
+.btn-ghost:hover{ 
+  background: rgba(255,255,255,.26);
+}
+
+/* Grid Layout - 1/4 and 3/4 split */
+.grid-layout{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:18px;
+  /* margin-top:24px; */
+  padding: 22px 28px;
+}
+
+@media (min-width: 768px){
+  .grid-layout{
+    grid-template-columns: 1fr 3fr;
+  }
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover{
+  box-shadow:0 12px 32px rgba(0,0,0,.08);
+}
+
+.add-task-card{
+  display:flex;
+  flex-direction:column;
+}
+
+.tasks-list-card{
+  /* Takes 3/4 of the width */
+}
+
+.card h2{
+  margin:0;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  color:#0f172a;
+}
+
+.card p{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:500;
+}
+
+/* Task count badge */
+.task-count{
+  font-size:13px;
+  font-weight:700;
+  color:#336449;
+  background:#e8f5e9;
+  padding:6px 12px;
+  border-radius:10px;
+  letter-spacing:0.01em;
+}
+
+/* Tasks input */
+.input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1.5px solid var(--border);
+  outline:none;
+  font-size:14.5px;
+  transition: all 0.2s ease;
+  background:#fafbfc;
+}
+.input:focus{
+  border-color:#4ade80;
+  box-shadow:0 0 0 4px rgba(74,222,128,.15);
+  background:#fff;
+}
+
+.input::placeholder{
+  color:#94a3b8;
+}
+
+/* Tasks container */
+.tasks-container{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* Task item */
+.task{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 18px;
+  border-radius:16px;
+  background:#fafbfc;
+  border:1.5px solid #e8edf3;
+  transition: all 0.2s ease;
+}
+
+.task:hover{
+  border-color:#cbd5e1;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+  transform: translateY(-1px);
+}
+
+.task-title{
+  flex:1;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.5;
+  color:#1e293b;
+}
+
+.task-done{
+  text-decoration: line-through;
+  color:var(--muted);
+  opacity:0.65;
+}
+
+.iconbtn{
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:20px;
+  padding:6px;
+  transition: all 0.2s ease;
+  border-radius:10px;
+  line-height:1;
+}
+
+.iconbtn:hover{
+  background:#f1f5f9;
+  transform: scale(1.15);
+}
+
+.iconbtn:active{
+  transform: scale(0.95);
+}
+
+.danger{ 
+  color:#dc2626;
+  font-weight:700;
+  font-size:19px;
+}
+
+.danger:hover{
+  background:#fee2e2;
+}
+
+/* Empty state */
+.empty-state{
+  text-align:center;
+  padding:60px 20px;
+}
+
+.empty-icon{
+  font-size:56px;
+  margin-bottom:16px;
+  opacity:0.35;
+}
+
+.empty-state p{
+  color:var(--muted);
+  font-size:15px;
+  margin:0;
+  font-weight:500;
+}
+
+/* Responsive */
+@media (max-width: 767px){
+  body{
+    padding:20px 16px; /* Reduced padding for mobile */
+  }
+
+  .topbar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:16px;
+    padding:20px;
+  }
+  
+  .actions{
+    width:100%;
+    justify-content:flex-end;
+  }
+  
+  .grid-layout{
+    grid-template-columns: 1fr;
+    margin-top:16px;
+  }
+
+  .card{
+    padding:20px;
+  }
+}
