@@ -64,7 +64,7 @@
         </div>
 
         <div>
-          <label style="font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">Author *</label>
+          <label style="font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">Author*</label>
           <input class="input" name="author" value="{{ old('author') }}" placeholder="e.g., Robert C. Martin" required>
           @error('author') <div style="margin-top:6px;color:#b91c1c;font-size:13px;">{{ $message }}</div> @enderror
         </div>

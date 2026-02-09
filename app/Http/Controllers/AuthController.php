@@ -33,7 +33,6 @@ class AuthController extends Controller
         return back()->with('error', 'Invalid email or password.')
                     ->onlyInput('email');
 
-        
     }
 
     // Show register page

@@ -12,13 +12,13 @@ class Book extends Model
     protected $fillable = [
         'category_id',
         'title',
+        'author',
         'isbn',
         'price',
         'stock_quantity',
         'description',
         'cover_image',
     ];
-
     public function category(){
         return $this->belongsTo(Category::class);
     }

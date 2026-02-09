@@ -30,4 +30,38 @@
         </div>
       </div>
 
-      <a class="btn btn-ghost" style="text-align:center;" href="
+      <a class="btn btn-ghost" style="text-align:center;" href="{{ route('categories.index') }}">Back to Categories</a>
+    </div>
+  </div>
+
+  {{-- RIGHT (3/4): Create Form --}}
+  <div class="card tasks-list-card">
+    <div>
+      <h2>Create Category</h2>
+      <p>Fill in the details to add a new category.</p>
+    </div>
+
+    <form method="POST" action="{{ route('categories.store') }}"
+          style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+      @csrf
+
+      <div>
+        <label style="font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">Category Name *</label>
+        <input class="input" name="name" value="{{ old('name') }}" required>
+        @error('name') <div style="margin-top:6px;color:#b91c1c;font-size:13px;">{{ $message }}</div> @enderror
+      </div>
+
+      <div>
+        <label style="font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">Description</label>
+        <textarea class="input" name="description" rows="4">{{ old('description') }}</textarea>
+        @error('description') <div style="margin-top:6px;color:#b91c1c;font-size:13px;">{{ $message }}</div> @enderror
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:6px;">
+        <button class="btn btn-dark" type="submit">Save Category</button>
+        <a class="btn btn-ghost" style="text-align:center;" href="{{ route('categories.index') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+@endsection

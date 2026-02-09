@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('author');
             $table->string('isbn')->unique();
-            $table->string('stock-quantity')->default(0);
+            $table->decimal('price', 10, 2)->default(0);
+            $table->string('stock_quantity')->default(0);
             $table->text('description')->nullable();
             $table->string('cover_image')->nullable();
             $table->timestamps();
